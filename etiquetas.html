@@ -134,7 +134,7 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
         <tbody id="tb"></tbody>
       </table>
     </div>
-    <p class="muted" id="src">Dados da aba Estoque em 11/12/2026: 99 SKUs, 98 peças em estoque. Já vêm marcadas só as peças da compra mais recente (Bllitz Bella, 2 etiquetas). Para imprimir outras, use Marcar todas ou marque uma a uma.</p>
+    <p class="muted" id="src">Dados da aba Estoque em 11/12/2026: 99 SKUs, 98 peças em estoque. Já vêm marcadas só as peças da compra mais recente (etiquetas corrigidas da ADLI: Serena e Amélie, 4 etiquetas). Para imprimir outras, use Marcar todas ou marque uma a uma.</p>
   </section>
 </main>
 
@@ -249,12 +249,12 @@ const RAW = [
 ["JL059-BGD-U", "Bolsa Hobo Trançada", "U", 239.9, 1, "Acessórios", 0],
 ["JL060-OFW-U", "Blusa Tricot Capri Off White", "U", 109.9, 1, "Blusas", 0],
 ["JL060-AMM-U", "Blusa Tricot Capri Amarelo Manteiga", "U", 109.9, 1, "Blusas", 0],
-["JL061-SAL-U", "Blusa Tricot Serena Verde Sálvia", "U", 99.9, 1, "Blusas", 0],
-["JL061-OFW-U", "Blusa Tricot Serena Off White", "U", 99.9, 1, "Blusas", 0],
-["JL062-CAM-U", "Blusa Tricot Amélie Bege Camel", "U", 109.9, 1, "Blusas", 0],
-["JL062-VRM-U", "Blusa Tricot Amélie Vermelho", "U", 109.9, 1, "Blusas", 0],
-["JL063-PRE-P", "Vestido Longo Guipir Preto", "P", 269.9, 1, "Vestidos", 1],
-["JL064-AMM-P", "Macacão Safari Amarelo Manteiga", "P", 249.9, 1, "Macaquinho", 1]];
+["JL061-SAL-U", "Blusa Tricot Serena Verde Sálvia", "U", 109.9, 1, "Blusas", 1],
+["JL061-OFW-U", "Blusa Tricot Serena Off White", "U", 109.9, 1, "Blusas", 1],
+["JL062-CAM-U", "Blusa Tricot Amélie Bege Camel", "U", 99.9, 1, "Blusas", 1],
+["JL062-VRM-U", "Blusa Tricot Amélie Vermelho", "U", 99.9, 1, "Blusas", 1],
+["JL063-PRE-P", "Vestido Longo Guipir Preto", "P", 269.9, 1, "Vestidos", 0],
+["JL064-AMM-P", "Macacão Safari Amarelo Manteiga", "P", 249.9, 1, "Macaquinho", 0]];
 let items = RAW.map(r=>({sku:r[0],nome:r[1],tam:r[2],preco:r[3],qtd:r[4],cat:r[5],on:r[4]>0&&r[6]===1}));
 
 const $ = id=>document.getElementById(id);
