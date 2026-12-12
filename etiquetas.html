@@ -134,7 +134,7 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
         <tbody id="tb"></tbody>
       </table>
     </div>
-    <p class="muted" id="src">Dados da aba Estoque em 12/12/2026: 132 SKUs, 132 peças em estoque. Já vêm marcadas só as peças da compra mais recente (Patota D'Água, 7 etiquetas). Para imprimir outras, use Marcar todas ou marque uma a uma.</p>
+    <p class="muted" id="src">Dados da aba Estoque em 12/12/2026: 140 SKUs, 140 peças em estoque. Já vêm marcadas só as peças da compra mais recente (Miben Brand, 8 etiquetas). Para imprimir outras, use Marcar todas ou marque uma a uma.</p>
   </section>
 </main>
 
@@ -282,12 +282,20 @@ const RAW = [
 ["JL077-BRA-M", "Vestido Isla Branco", "M", 199.9, 1, "Vestidos", 0],
 ["JL078-AMA-P", "Vestido Alexia Amarelo", "P", 239.9, 1, "Vestidos", 0],
 ["JL078-AZU-M", "Vestido Alexia Azul", "M", 239.9, 1, "Vestidos", 0],
-["JL079-OFW-M", "Maiô Santorini Off White", "M", 159.9, 1, "Moda Praia", 1],
-["JL079-MRR-G", "Maiô Santorini Marrom", "G", 159.9, 1, "Moda Praia", 1],
-["JL080-OFW-G", "Biquíni Mônaco Off White", "G", 119.9, 2, "Moda Praia", 1],
-["JL081-OFW-P", "Maiô Ariane Off White", "P", 199.9, 1, "Moda Praia", 1],
-["JL082-VOL-M", "Biquíni Virgínia Verde Oliva", "M", 159.9, 1, "Moda Praia", 1],
-["JL082-MSC-G", "Biquíni Virgínia Mascavo", "G", 159.9, 1, "Moda Praia", 1]];
+["JL079-OFW-M", "Maiô Santorini Off White", "M", 159.9, 1, "Moda Praia", 0],
+["JL079-MRR-G", "Maiô Santorini Marrom", "G", 159.9, 1, "Moda Praia", 0],
+["JL080-OFW-G", "Biquíni Mônaco Off White", "G", 119.9, 2, "Moda Praia", 0],
+["JL081-OFW-P", "Maiô Ariane Off White", "P", 199.9, 1, "Moda Praia", 0],
+["JL082-VOL-M", "Biquíni Virgínia Verde Oliva", "M", 159.9, 1, "Moda Praia", 0],
+["JL082-MSC-G", "Biquíni Virgínia Mascavo", "G", 159.9, 1, "Moda Praia", 0],
+["JL083-VRM-M", "Conjunto Calça Aladim Aline Vermelho", "M", 199.9, 1, "Conjuntos", 1],
+["JL084-BLI-M", "Macacão Longo Manga Curta Bege Listrado", "M", 219.9, 1, "Macaquinho", 1],
+["JL085-VCL-M", "Bata de Renda + Top Verde Claro", "M", 189.9, 1, "Blusas", 1],
+["JL085-BEG-M", "Bata de Renda + Top Bege", "M", 189.9, 1, "Blusas", 1],
+["JL086-VCL-M", "Calça Jaine Verde Claro", "M", 149.9, 1, "Calças & Saias", 1],
+["JL087-BEG-P", "Conjunto Cetim Renda Bege", "P", 219.9, 1, "Conjuntos", 1],
+["JL088-MRR-M", "Conjunto Comfy Strass Marrom", "M", 219.9, 1, "Conjuntos", 1],
+["JL088-PRE-P", "Conjunto Comfy Strass Preto", "P", 219.9, 1, "Conjuntos", 1]];
 let items = RAW.map(r=>({sku:r[0],nome:r[1],tam:r[2],preco:r[3],qtd:r[4],cat:r[5],on:r[4]>0&&r[6]===1}));
 
 const $ = id=>document.getElementById(id);
