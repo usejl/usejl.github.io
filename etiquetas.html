@@ -134,7 +134,7 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
         <tbody id="tb"></tbody>
       </table>
     </div>
-    <p class="muted" id="src">Dados da aba Estoque em 12/12/2026: 126 SKUs, 125 peças em estoque. Já vêm marcadas só as peças da compra mais recente (Show de Look, 8 etiquetas). Para imprimir outras, use Marcar todas ou marque uma a uma.</p>
+    <p class="muted" id="src">Dados da aba Estoque em 12/12/2026: 132 SKUs, 132 peças em estoque. Já vêm marcadas só as peças da compra mais recente (Patota D'Água, 7 etiquetas). Para imprimir outras, use Marcar todas ou marque uma a uma.</p>
   </section>
 </main>
 
@@ -274,14 +274,20 @@ const RAW = [
 ["JL073-VDA-U", "Vestido Longo Princesa Verde Água", "U", 179.9, 1, "Vestidos", 0],
 ["JL074-VRD-U", "Vestido Longo Laila Verde", "U", 179.9, 1, "Vestidos", 0],
 ["JL074-VRM-U", "Vestido Longo Laila Vermelho", "U", 179.9, 1, "Vestidos", 0],
-["JL075-VRM-P", "Conjunto Vandilma Vermelho", "P", 209.9, 1, "Conjuntos", 1],
-["JL075-AMM-M", "Conjunto Vandilma Amarelo Manteiga", "M", 209.9, 1, "Conjuntos", 1],
-["JL076-BRA-M", "Vestido Ananda Branco", "M", 209.9, 1, "Vestidos", 1],
-["JL076-OFW-G", "Vestido Ananda Off White", "G", 209.9, 1, "Vestidos", 1],
-["JL077-SLM-P", "Vestido Isla Salmão", "P", 199.9, 1, "Vestidos", 1],
-["JL077-BRA-M", "Vestido Isla Branco", "M", 199.9, 1, "Vestidos", 1],
-["JL078-AMA-P", "Vestido Alexia Amarelo", "P", 239.9, 1, "Vestidos", 1],
-["JL078-AZU-M", "Vestido Alexia Azul", "M", 239.9, 1, "Vestidos", 1]];
+["JL075-VRM-P", "Conjunto Vandilma Vermelho", "P", 209.9, 1, "Conjuntos", 0],
+["JL075-AMM-M", "Conjunto Vandilma Amarelo Manteiga", "M", 209.9, 1, "Conjuntos", 0],
+["JL076-BRA-M", "Vestido Ananda Branco", "M", 209.9, 1, "Vestidos", 0],
+["JL076-OFW-G", "Vestido Ananda Off White", "G", 209.9, 1, "Vestidos", 0],
+["JL077-SLM-P", "Vestido Isla Salmão", "P", 199.9, 1, "Vestidos", 0],
+["JL077-BRA-M", "Vestido Isla Branco", "M", 199.9, 1, "Vestidos", 0],
+["JL078-AMA-P", "Vestido Alexia Amarelo", "P", 239.9, 1, "Vestidos", 0],
+["JL078-AZU-M", "Vestido Alexia Azul", "M", 239.9, 1, "Vestidos", 0],
+["JL079-OFW-M", "Maiô Santorini Off White", "M", 159.9, 1, "Moda Praia", 1],
+["JL079-MRR-G", "Maiô Santorini Marrom", "G", 159.9, 1, "Moda Praia", 1],
+["JL080-OFW-G", "Biquíni Mônaco Off White", "G", 119.9, 2, "Moda Praia", 1],
+["JL081-OFW-P", "Maiô Ariane Off White", "P", 199.9, 1, "Moda Praia", 1],
+["JL082-VOL-M", "Biquíni Virgínia Verde Oliva", "M", 159.9, 1, "Moda Praia", 1],
+["JL082-MSC-G", "Biquíni Virgínia Mascavo", "G", 159.9, 1, "Moda Praia", 1]];
 let items = RAW.map(r=>({sku:r[0],nome:r[1],tam:r[2],preco:r[3],qtd:r[4],cat:r[5],on:r[4]>0&&r[6]===1}));
 
 const $ = id=>document.getElementById(id);
