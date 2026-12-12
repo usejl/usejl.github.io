@@ -134,7 +134,7 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
         <tbody id="tb"></tbody>
       </table>
     </div>
-    <p class="muted" id="src">Dados da aba Estoque em 12/12/2026: 140 SKUs, 140 peças em estoque. Já vem marcada só a etiqueta corrigida da Miben (Conjunto Cetim Renda Bege, tamanho M, 1 etiqueta). Para imprimir outras, use Marcar todas ou marque uma a uma.</p>
+    <p class="muted" id="src">Dados da aba Estoque em 12/12/2026: 154 SKUs, 154 peças em estoque. Já vêm marcadas só as peças da compra mais recente (Ceres Mel, 14 etiquetas). Para imprimir outras, use Marcar todas ou marque uma a uma.</p>
   </section>
 </main>
 
@@ -293,9 +293,23 @@ const RAW = [
 ["JL085-VCL-M", "Bata de Renda + Top Verde Claro", "M", 189.9, 1, "Blusas", 0],
 ["JL085-BEG-M", "Bata de Renda + Top Bege", "M", 189.9, 1, "Blusas", 0],
 ["JL086-VCL-M", "Calça Jaine Verde Claro", "M", 149.9, 1, "Calças & Saias", 0],
-["JL087-BEG-M", "Conjunto Cetim Renda Bege", "M", 219.9, 1, "Conjuntos", 1],
+["JL087-BEG-M", "Conjunto Cetim Renda Bege", "M", 219.9, 1, "Conjuntos", 0],
 ["JL088-MRR-M", "Conjunto Comfy Strass Marrom", "M", 219.9, 1, "Conjuntos", 0],
-["JL088-PRE-P", "Conjunto Comfy Strass Preto", "P", 219.9, 1, "Conjuntos", 0]];
+["JL088-PRE-P", "Conjunto Comfy Strass Preto", "P", 219.9, 1, "Conjuntos", 0],
+["JL089-PRE-P", "Shirt Floral 3D Preto", "P", 99.9, 1, "Blusas", 1],
+["JL090-VRM-P", "T-shirt Fashion Bag Vermelho", "P", 99.9, 1, "Blusas", 1],
+["JL090-OFW-G", "T-shirt Fashion Bag Off White", "G", 99.9, 1, "Blusas", 1],
+["JL090-PRE-M", "T-shirt Fashion Bag Preto", "M", 99.9, 1, "Blusas", 1],
+["JL091-AZM-M", "Bermuda Alfaiataria Classic Azul-marinho", "M", 149.9, 1, "Calças & Saias", 1],
+["JL091-MRR-P", "Bermuda Alfaiataria Classic Marrom", "P", 149.9, 1, "Calças & Saias", 1],
+["JL091-MRR-G", "Bermuda Alfaiataria Classic Marrom", "G", 149.9, 1, "Calças & Saias", 1],
+["JL092-AZM-M", "Colete Oriental Azul-marinho", "M", 179.9, 1, "Blusas", 1],
+["JL092-MRR-G", "Colete Oriental Marrom", "G", 179.9, 1, "Blusas", 1],
+["JL093-PRE-P", "Vestido Longo com Pedraria Preto", "P", 149.9, 1, "Vestidos", 1],
+["JL094-MRR-P", "Vestido Curto Balonê em Renda Marrom", "P", 249.9, 1, "Vestidos", 1],
+["JL094-VRM-M", "Vestido Curto Balonê em Renda Vermelho", "M", 249.9, 1, "Vestidos", 1],
+["JL095-MRR-M", "Vestido Longo Laise Tropical Marrom", "M", 289.9, 1, "Vestidos", 1],
+["JL096-PRE-P", "Macacão Longo Navy Preto", "P", 289.9, 1, "Macaquinho", 1]];
 let items = RAW.map(r=>({sku:r[0],nome:r[1],tam:r[2],preco:r[3],qtd:r[4],cat:r[5],on:r[4]>0&&r[6]===1}));
 
 const $ = id=>document.getElementById(id);
