@@ -94,8 +94,10 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 .selo{position:absolute;top:8px;left:8px;padding:4px 9px;border-radius:999px;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--cartao);color:var(--texto)}
 .selo.novo{background:var(--salvia);color:var(--preto)}
 .selo.promo{left:auto;right:8px;background:var(--terracota);color:#fff}
-.card.esgotado .foto img{filter:grayscale(.9) opacity(.55)}
-.card.esgotado .selo.esg{background:var(--esgotado);color:#fff}
+.card.esgotado .foto img{filter:grayscale(.55) opacity(.8)}
+.tarja{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:2;background:rgba(26,26,26,.8);color:#F8F6F2;text-align:center;font-weight:600;font-size:14px;letter-spacing:.32em;text-indent:.32em;padding:11px 0;pointer-events:none}
+.galeria .slide .tarja{font-size:18px;padding:14px 0}
+.var-vendida{font-size:11.5px;color:var(--texto-suave)}
 .info{padding:10px 2px 6px;display:flex;flex-direction:column;gap:4px}
 .nome{font-family:var(--fonte-titulo);font-size:13.5px;font-weight:400;letter-spacing:.02em;line-height:1.3}
 .preco{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
@@ -259,8 +261,8 @@ const PRODUTOS = [
   {codigo: "JL002", nome: "Vestido Karen", categoria: "Vestidos", preco: 179.9, pix: 170.91, parcela: 59.97, precoAntigo: null, descricao: "", variantes: [{"cor": "Chumbo", "tam": "G", "qtd": 1}, {"cor": "Chumbo", "tam": "P", "qtd": 1}], fotos: {"Chumbo": ["propria-19.jpg", "propria-20.jpg", "propria-21.jpg"]}, gerais: [], novo: false, status: "disponivel"},
   {codigo: "JL003", nome: "Vestido Eva", categoria: "Vestidos", preco: 239.9, pix: 227.91, parcela: 79.97, precoAntigo: null, descricao: "", variantes: [{"cor": "Off White", "tam": "M", "qtd": 1}, {"cor": "Rosa", "tam": "P", "qtd": 1}], fotos: {"Off White": ["jl003-p1.jpg", "jl003-p2.jpg"], "Rosa": ["jl003-p1.jpg", "jl003-p2.jpg"]}, gerais: ["jl003-off-white-1.jpg", "jl003-off-white-2.jpg"], novo: false, status: "disponivel", legGerais: "Foto ilustrativa · modelo"},
   {codigo: "JL005", nome: "Vestido Longo Glow", categoria: "Vestidos", preco: 189.9, pix: 180.41, parcela: 63.3, precoAntigo: null, descricao: "", variantes: [{"cor": "Rosa", "tam": "P", "qtd": 0}, {"cor": "Preto", "tam": "M", "qtd": 0}, {"cor": "Vermelho", "tam": "G", "qtd": 1}], fotos: {"Rosa": ["propria-61.jpg", "propria-62.jpg", "propria-63.jpg"], "Preto": ["propria-62.jpg"], "Vermelho": ["propria-62.jpg"]}, gerais: [], novo: false, status: "disponivel"},
-  {codigo: "JL006", nome: "Vestido Longo Renda", categoria: "Vestidos", preco: 289.9, pix: 275.41, parcela: 96.63, precoAntigo: null, descricao: "", variantes: [{"cor": "Branco", "tam": "P", "qtd": 1}, {"cor": "Rosa", "tam": "M", "qtd": 1}], fotos: {"Branco": ["propria-57.jpg", "propria-58.jpg"], "Rosa": ["propria-55.jpg", "propria-56.jpg"]}, gerais: [], novo: false, status: "disponivel"},
-  {codigo: "JL007", nome: "Vestido Longo Sereia", categoria: "Vestidos", preco: 279.9, pix: 265.91, parcela: 93.3, precoAntigo: null, descricao: "", variantes: [{"cor": "Rosa", "tam": "P", "qtd": 1}, {"cor": "Marrom", "tam": "M", "qtd": 1}], fotos: {"Rosa": ["propria-53.jpg"], "Marrom": ["propria-50.jpg", "propria-51.jpg", "propria-52.jpg"]}, gerais: [], novo: false, status: "disponivel"},
+  {codigo: "JL006", nome: "Vestido Longo Renda", categoria: "Vestidos", preco: 289.9, pix: 275.41, parcela: 96.63, precoAntigo: null, descricao: "", variantes: [{"cor": "Branco", "tam": "P", "qtd": 0}, {"cor": "Rosa", "tam": "M", "qtd": 1}], fotos: {"Branco": ["propria-57.jpg", "propria-58.jpg"], "Rosa": ["propria-55.jpg", "propria-56.jpg"]}, gerais: [], novo: false, status: "disponivel"},
+  {codigo: "JL007", nome: "Vestido Longo Sereia", categoria: "Vestidos", preco: 279.9, pix: 265.91, parcela: 93.3, precoAntigo: null, descricao: "", variantes: [{"cor": "Rosa", "tam": "P", "qtd": 1}, {"cor": "Marrom", "tam": "M", "qtd": 0}], fotos: {"Rosa": ["propria-53.jpg"], "Marrom": ["propria-50.jpg", "propria-51.jpg", "propria-52.jpg"]}, gerais: [], novo: false, status: "disponivel"},
   {codigo: "JL008", nome: "Conjunto Sonia", categoria: "Conjuntos", preco: 239.9, pix: 227.91, parcela: 79.97, precoAntigo: null, descricao: "", variantes: [{"cor": "Verde", "tam": "M", "qtd": 1}, {"cor": "Bege", "tam": "M", "qtd": 1}, {"cor": "Azul", "tam": "P", "qtd": 1}], fotos: {"Verde": ["propria-45.jpg"], "Bege": ["propria-47.jpg", "propria-48.jpg"], "Azul": ["propria-46.jpg"]}, gerais: ["jl008-geral-1.jpg", "jl008-geral-2.jpg"], novo: false, status: "disponivel", legGerais: "Foto ilustrativa · modelo"},
   {codigo: "JL009", nome: "Conjunto Suzete", categoria: "Conjuntos", preco: 219.9, pix: 208.91, parcela: 73.3, precoAntigo: null, descricao: "", variantes: [{"cor": "Azul", "tam": "P", "qtd": 1}], fotos: {"Azul": ["propria-32.jpg", "propria-33.jpg", "propria-34.jpg", "propria-35.jpg"]}, gerais: ["jl009-geral-1.jpg"], novo: false, status: "disponivel", legGerais: "Foto ilustrativa · modelo"},
   {codigo: "JL010", nome: "Conjunto Evany", categoria: "Conjuntos", preco: 199.9, pix: 189.91, parcela: 66.63, precoAntigo: null, descricao: "", variantes: [{"cor": "Preto", "tam": "M", "qtd": 1}, {"cor": "Rosa", "tam": "P", "qtd": 1}], fotos: {"Preto": ["propria-07.jpg", "propria-04.jpg", "propria-06.jpg", "propria-05.jpg"], "Rosa": ["propria-02.jpg", "propria-01.jpg", "propria-03.jpg"]}, gerais: ["jl010-geral-1.jpg"], novo: false, status: "disponivel", legGerais: "Foto ilustrativa · modelo"},
@@ -274,14 +276,14 @@ const PRODUTOS = [
   {codigo: "JL021", nome: "Short Ester", categoria: "Calças & Saias", preco: 129.9, pix: 123.41, parcela: 43.3, precoAntigo: null, descricao: "", variantes: [{"cor": "Branco", "tam": "M", "qtd": 1}, {"cor": "Rose", "tam": "P", "qtd": 1}], fotos: {"Branco": ["propria-22.jpg", "propria-23.jpg", "propria-24.jpg"], "Rose": ["propria-22.jpg", "propria-24.jpg"]}, gerais: ["jl021-geral-1.jpg", "jl021-geral-2.jpg"], novo: false, status: "disponivel", legGerais: "Foto ilustrativa · modelo"},
   {codigo: "JL022", nome: "Calça Alfaiataria com Cinto", categoria: "Calças & Saias", preco: 199.9, pix: 189.91, parcela: 66.63, precoAntigo: null, descricao: "Alfaiataria com cinto. Tamanho único (veste do P ao G).", variantes: [{"cor": "Preto", "tam": "U", "qtd": 1}], fotos: {"Preto": ["propria-72.jpg", "propria-73.jpg"]}, gerais: [], novo: false, status: "disponivel"},
   {codigo: "JL023", nome: "Calça Baggy Alana", categoria: "Calças & Saias", preco: 159.9, pix: 151.91, parcela: 53.3, precoAntigo: null, descricao: "Jeans 100% algodão, modelagem baggy, cintura alta.", variantes: [{"cor": "Sortida", "tam": "36", "qtd": 1}, {"cor": "Sortida", "tam": "38", "qtd": 1}, {"cor": "Sortida", "tam": "40", "qtd": 1}, {"cor": "Sortida", "tam": "42", "qtd": 0}, {"cor": "Sortida", "tam": "44", "qtd": 1}], fotos: {"Sortida": ["propria-76.jpg", "propria-77.jpg", "propria-78.jpg"]}, gerais: ["jl023-sortida-1.jpg", "jl023-sortida-2.jpg", "jl023-sortida-3.jpg"], novo: false, status: "disponivel", legGerais: "Foto ilustrativa · modelo"},
-  {codigo: "JL024", nome: "Calça Pantalona Maelle", categoria: "Calças & Saias", preco: 159.9, pix: 151.91, parcela: 53.3, precoAntigo: null, descricao: "Jeans de pernas amplas, cintura alta.", variantes: [{"cor": "Sortida", "tam": "36", "qtd": 0}, {"cor": "Sortida", "tam": "38", "qtd": 1}, {"cor": "Sortida", "tam": "40", "qtd": 1}, {"cor": "Sortida", "tam": "42", "qtd": 1}, {"cor": "Sortida", "tam": "44", "qtd": 1}], fotos: {"Sortida": ["propria-74.jpg", "propria-75.jpg"]}, gerais: ["jl024-sortida-1.jpg", "jl024-sortida-2.jpg", "jl024-sortida-3.jpg"], novo: false, status: "disponivel", legGerais: "Foto ilustrativa · modelo"},
+  {codigo: "JL024", nome: "Calça Pantalona Maelle", categoria: "Calças & Saias", preco: 159.9, pix: 151.91, parcela: 53.3, precoAntigo: null, descricao: "Jeans de pernas amplas, cintura alta.", variantes: [{"cor": "Sortida", "tam": "36", "qtd": 0}, {"cor": "Sortida", "tam": "38", "qtd": 0}, {"cor": "Sortida", "tam": "40", "qtd": 1}, {"cor": "Sortida", "tam": "42", "qtd": 1}, {"cor": "Sortida", "tam": "44", "qtd": 1}], fotos: {"Sortida": ["propria-74.jpg", "propria-75.jpg"]}, gerais: ["jl024-sortida-1.jpg", "jl024-sortida-2.jpg", "jl024-sortida-3.jpg"], novo: false, status: "disponivel", legGerais: "Foto ilustrativa · modelo"},
   {codigo: "JL025", nome: "Calça Pantalona Luxo", categoria: "Calças & Saias", preco: 159.9, pix: 151.91, parcela: 53.3, precoAntigo: null, descricao: "", variantes: [{"cor": "Vermelho", "tam": "P", "qtd": 1}], fotos: {"Vermelho": ["propria-12.jpg", "propria-13.jpg"]}, gerais: [], novo: false, status: "disponivel"},
   {codigo: "JL026", nome: "Calça Pantalona Ricca", categoria: "Calças & Saias", preco: 139.9, pix: 132.91, parcela: 46.63, precoAntigo: null, descricao: "", variantes: [{"cor": "Rosa", "tam": "P", "qtd": 1}, {"cor": "Rosa", "tam": "M", "qtd": 1}], fotos: {"Rosa": ["propria-14.jpg", "propria-15.jpg"]}, gerais: ["jl026-geral-1.jpg"], novo: false, status: "disponivel", legGerais: "Foto ilustrativa · modelo"},
   {codigo: "JL027", nome: "Biquíni Bordado Leveza Empina Bumbum", categoria: "Moda Praia", preco: 139.9, pix: 132.91, parcela: 46.63, precoAntigo: null, descricao: "", variantes: [{"cor": "Leveza Menta", "tam": "P", "qtd": 1}], fotos: {"Leveza Menta": ["jl027-leveza-menta-1.jpg", "jl027-leveza-menta-2.jpg", "jl027-leveza-menta-3.jpg", "jl027-leveza-menta-4.jpg", "jl027-leveza-menta-5.jpg"]}, gerais: [], novo: false, status: "disponivel"},
   {codigo: "JL028", nome: "Biquíni Bordado Leveza Fita", categoria: "Moda Praia", preco: 139.9, pix: 132.91, parcela: 46.63, precoAntigo: null, descricao: "", variantes: [{"cor": "Leveza Menta", "tam": "M", "qtd": 1}], fotos: {"Leveza Menta": ["jl028-leveza-menta-1.jpg", "jl028-leveza-menta-2.jpg", "jl028-leveza-menta-3.jpg", "jl028-leveza-menta-4.jpg", "jl028-leveza-menta-5.jpg"]}, gerais: [], novo: false, status: "disponivel"},
   {codigo: "JL029", nome: "Biquíni Poá Leveza Mantega Cortina", categoria: "Moda Praia", preco: 129.9, pix: 123.41, parcela: 43.3, precoAntigo: null, descricao: "", variantes: [{"cor": "Poá Mantega", "tam": "M", "qtd": 1}, {"cor": "Poá Mantega", "tam": "P", "qtd": 1}], fotos: {"Poá Mantega": ["jl029-poa-mantega-1.jpg", "jl029-poa-mantega-2.jpg", "jl029-poa-mantega-3.jpg", "jl029-poa-mantega-4.jpg"]}, gerais: [], novo: false, status: "disponivel"},
-  {codigo: "JL030", nome: "Biquíni Leveza Top e Asa Delta", categoria: "Moda Praia", preco: 129.9, pix: 123.41, parcela: 43.3, precoAntigo: null, descricao: "", variantes: [{"cor": "Leveza", "tam": "G", "qtd": 1}], fotos: {"Leveza": ["jl030-leveza-1.jpg", "jl030-leveza-2.jpg", "jl030-leveza-3.jpg"]}, gerais: [], novo: false, status: "disponivel"},
-  {codigo: "JL031", nome: "Biquíni Calor Fita Tradicional", categoria: "Moda Praia", preco: 129.9, pix: 123.41, parcela: 43.3, precoAntigo: null, descricao: "", variantes: [{"cor": "Calor", "tam": "P", "qtd": 1}, {"cor": "Calor", "tam": "M", "qtd": 1}], fotos: {"Calor": ["jl031-calor-1.jpg", "jl031-calor-2.jpg", "jl031-calor-3.jpg", "jl031-calor-4.jpg"]}, gerais: [], novo: false, status: "disponivel"},
+  {codigo: "JL030", nome: "Biquíni Leveza Top e Asa Delta", categoria: "Moda Praia", preco: 129.9, pix: 123.41, parcela: 43.3, precoAntigo: null, descricao: "", variantes: [{"cor": "Leveza", "tam": "G", "qtd": 0}], fotos: {"Leveza": ["jl030-leveza-1.jpg", "jl030-leveza-2.jpg", "jl030-leveza-3.jpg"]}, gerais: [], novo: false, status: "disponivel"},
+  {codigo: "JL031", nome: "Biquíni Calor Fita Tradicional", categoria: "Moda Praia", preco: 129.9, pix: 123.41, parcela: 43.3, precoAntigo: null, descricao: "", variantes: [{"cor": "Calor", "tam": "P", "qtd": 0}, {"cor": "Calor", "tam": "M", "qtd": 1}], fotos: {"Calor": ["jl031-calor-1.jpg", "jl031-calor-2.jpg", "jl031-calor-3.jpg", "jl031-calor-4.jpg"]}, gerais: [], novo: false, status: "disponivel"},
   {codigo: "JL032", nome: "Biquíni Calor Asa Delta", categoria: "Moda Praia", preco: 109.9, pix: 104.41, parcela: 36.63, precoAntigo: null, descricao: "", variantes: [{"cor": "Calor", "tam": "G", "qtd": 1}], fotos: {"Calor": ["jl032-calor-1.jpg", "jl032-calor-2.jpg", "jl032-calor-3.jpg", "jl032-calor-4.jpg", "jl032-calor-5.jpg"]}, gerais: [], novo: false, status: "disponivel"},
   {codigo: "JL033", nome: "Biquíni Noronha Cortina", categoria: "Moda Praia", preco: 109.9, pix: 104.41, parcela: 36.63, precoAntigo: null, descricao: "", variantes: [{"cor": "Noronha", "tam": "P", "qtd": 1}], fotos: {"Noronha": ["jl033-noronha-1.jpg", "jl033-noronha-2.jpg", "jl033-noronha-3.jpg"]}, gerais: [], novo: false, status: "disponivel"},
   {codigo: "JL034", nome: "Biquíni Noronha Top e Calcinha Cortina", categoria: "Moda Praia", preco: 139.9, pix: 132.91, parcela: 46.63, precoAntigo: null, descricao: "", variantes: [{"cor": "Noronha", "tam": "M", "qtd": 1}], fotos: {"Noronha": ["jl034-noronha-1.jpg", "jl034-noronha-2.jpg", "jl034-noronha-3.jpg"]}, gerais: [], novo: false, status: "disponivel"},
@@ -394,14 +396,31 @@ const PRODUTOS = [
     const disp = lista.filter(disponivel).length;
     $("#contagem").textContent = lista.length ? `${disp} ${disp===1?"peça disponível":"peças disponíveis"}` : "";
     if (!lista.length){ $("#grade").innerHTML = `<div class="vazio" style="grid-column:1/-1">Nenhuma peça encontrada.</div>`; return; }
-    $("#grade").innerHTML = lista.map(p => {
+    const vendidas = lista.filter(disponivel).flatMap(p => p.variantes.filter(v => v.qtd === 0).map(v => ({p, v})));
+    const cards = lista.filter(disponivel).map(p => ({p})).concat(vendidas, lista.filter(p => !disponivel(p)).map(p => ({p})));
+    $("#grade").innerHTML = cards.map(({p, v}) => {
+      if (v){
+        const foto = (p.fotos[v.cor]||[]).length ? "fotos/" + p.fotos[v.cor][0] : capa(p);
+        return `<button class="card esgotado" data-cod="${p.codigo}" data-cor="${v.cor}">
+        <div class="foto">
+          <img loading="lazy" src="${foto}" alt="${p.nome} ${nomeCor(v.cor)}">
+          <span class="tarja">ESGOTADO</span>
+        </div>
+        <div class="info">
+          <div class="nome">${p.nome}</div>
+          <div class="var-vendida">${coresDe(p).length>1||v.cor!=="Sortida"?nomeCor(v.cor)+" · ":""}tamanho ${nomeTam(v.tam)}</div>
+          <div class="preco"><strong>${brl(p.preco)}</strong></div>
+          <div class="tams"><span class="off">${nomeTam(v.tam)}</span></div>
+        </div>
+      </button>`;
+      }
       const ok = disponivel(p);
       const tams = tamanhosDe(p).map(t => `<span class="${qtd(p,null,t)>0?"":"off"}">${nomeTam(t)}</span>`).join("");
       const ncor = coresDe(p).length;
       return `<button class="card ${ok?"":"esgotado"}" data-cod="${p.codigo}">
         <div class="foto">
           <img loading="lazy" src="${capa(p)}" alt="${p.nome}">
-          ${!ok ? `<span class="selo esg">Esgotado</span>` : p.novo ? `<span class="selo novo">Novo</span>` : ""}
+          ${!ok ? `<span class="tarja">ESGOTADO</span>` : p.novo ? `<span class="selo novo">Novo</span>` : ""}
           ${ok && p.precoAntigo ? `<span class="selo promo">Promo</span>` : ""}
         </div>
         <div class="info">
@@ -415,12 +434,12 @@ const PRODUTOS = [
   }
 
   /* Detalhe */
-  function abrir(cod, empurrar=true){
+  function abrir(cod, empurrar=true, corInicial=null){
     const p = PRODUTOS.find(x => x.codigo.toLowerCase() === cod.toLowerCase() && x.status !== "oculto");
     if (!p) return;
     atual = p; tamSel = null;
     const cores = coresDe(p);
-    corSel = cores.find(c => qtd(p,c) > 0) || cores[0];
+    corSel = (corInicial && cores.includes(corInicial)) ? corInicial : (cores.find(c => qtd(p,c) > 0) || cores[0]);
     $("#folha").innerHTML = `
       <div class="puxador"></div>
       <div style="position:sticky;top:0;height:0;z-index:5"><button class="fechar" id="fechar" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -461,7 +480,7 @@ const PRODUTOS = [
     const p = atual; corSel = cor;
     [...$("#cores").children].forEach(x => x.setAttribute("aria-pressed", x.dataset.cor === cor));
     const fotos = galeriaDe(p, cor);
-    $("#galeria").innerHTML = fotos.map(f => `<div class="slide"${f.cor?` data-ir-cor="${f.cor}" style="cursor:pointer"`:""}><img src="${f.src}" alt="${p.nome} ${nomeCor(f.cor||cor)}">${f.legenda?`<span class="legenda">${f.legenda}</span>`:""}</div>`).join("");
+    $("#galeria").innerHTML = fotos.map(f => `<div class="slide"${f.cor?` data-ir-cor="${f.cor}" style="cursor:pointer"`:""}><img src="${f.src}" alt="${p.nome} ${nomeCor(f.cor||cor)}">${(!f.cor && (!disponivel(p) || qtd(p,cor) === 0)) ? `<span class="tarja">ESGOTADO</span>` : ""}${f.legenda?`<span class="legenda">${f.legenda}</span>`:""}</div>`).join("");
     $("#galeria").scrollLeft = 0;
     $("#galeria").querySelectorAll("[data-ir-cor]").forEach(el => el.onclick = () => escolherCor(el.dataset.irCor));
     $("#pontos").innerHTML = fotos.length > 1 ? fotos.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("") : "";
@@ -601,7 +620,7 @@ const PRODUTOS = [
 
   /* Eventos */
   $("#filtros").onclick = e => { const b = e.target.closest(".chip"); if(!b) return; categoria = b.dataset.c; montarFiltros(); montarGrade(); window.scrollTo({top:0,behavior:"smooth"}); };
-  $("#grade").onclick = e => { const c = e.target.closest(".card"); if (c) abrir(c.dataset.cod); };
+  $("#grade").onclick = e => { const c = e.target.closest(".card"); if (c) abrir(c.dataset.cod, true, c.dataset.cor || null); };
   $("#fundoEscuro").onclick = () => history.back();
   $("#btnSacola").onclick = adicionar;
   $("#btnAbrirSacola").onclick = () => abrirSacola();
