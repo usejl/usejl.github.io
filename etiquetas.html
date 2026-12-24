@@ -219,8 +219,8 @@ const RAW = [
 ["JL035-MIC-P", "Biquíni Mar Infinito Creme Asa Delta", "P", 109.9, 1, "Moda Praia", 0],
 ["JL036-MIC-M", "Biquíni Mar Infinito Creme Empina Bumbum", "M", 109.9, 1, "Moda Praia", 0],
 ["JL037-MIC-G", "Biquíni Mar Infinito Creme Tomara que Caia", "G", 139.9, 1, "Moda Praia", 0],
-["JL038-CAL-U", "Canga Calor", "U", 109.9, 3, "Moda Praia", 0],
-["JL039-LVM-U", "Canga Leveza Menta", "U", 109.9, 2, "Moda Praia", 0],
+["JL038-CAL-U", "Canga Calor", "U", 109.9, 1, "Moda Praia", 0],
+["JL039-LVM-U", "Canga Leveza Menta", "U", 109.9, 1, "Moda Praia", 0],
 ["JL040-VRM-P", "Blusa de Renda Premium", "P", 139.9, 1, "Blusas", 0],
 ["JL040-BRA-G", "Blusa de Renda Premium", "G", 139.9, 0, "Blusas", 0],
 ["JL041-AZU-M", "Conjunto Seda com Renda", "M", 209.9, 1, "Conjuntos", 0],
@@ -330,7 +330,10 @@ const RAW = [
 ["JL108-TER-M", "Vestido Curto Floral 3D Terracota", "M", 169.9, 1, "Vestidos", 1],
 ["JL108-BAR-P", "Vestido Curto Floral 3D Bege Areia", "P", 169.9, 1, "Vestidos", 1],
 ["JL109-OFW-M", "Conjunto Sport Chic Off White", "M", 249.9, 1, "Conjuntos", 1],
-["JL110-OFW-P", "Vestido Longo Cascata Off White", "P", 259.9, 1, "Vestidos", 1]];
+["JL110-OFW-P", "Vestido Longo Cascata Off White", "P", 259.9, 1, "Vestidos", 1],
+["JL112-MIC-U", "Canga Mar Infinito Creme", "U", 109.9, 1, "Moda Praia", 1],
+["JL113-PMA-U", "Canga Poá Mantega", "U", 109.9, 1, "Moda Praia", 1],
+["JL114-NOR-U", "Canga Noronha", "U", 109.9, 1, "Moda Praia", 1]];
 let items = RAW.map(r=>({sku:r[0],nome:r[1],tam:r[2],preco:r[3],qtd:r[4],cat:r[5],on:r[4]>0&&r[6]===1}));
 
 const $ = id=>document.getElementById(id);
